@@ -15,5 +15,5 @@ def load_dataset(scenario: str) -> pd.DataFrame:
     path = DATA_DIR / f"{scenario}_Data.csv"
     df = pd.read_csv(path, header=None)
     df.columns = COLUMNS
-
+    
     return df
