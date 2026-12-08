@@ -23,11 +23,11 @@ data:
 target: Powerall
 
 features:
-  - nn_min
-  - nn_mean
-  - pairwise_mean
-  - pairwise_std
-  - width
-  - height
-  - aspect_ratio
+  - min_nn_dist
+  - mean_nn_dist
+  - mean_pair_dist
+  - std_pair_dist
   - spatial_variance
+  - farm_width
+  - farm_height
+  - aspect_ratio
