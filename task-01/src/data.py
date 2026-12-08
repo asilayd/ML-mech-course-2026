@@ -1,5 +1,6 @@
 import pandas as pd
 from pathlib import Path
+from sklearn.model_selection import train_test_split
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data" / "raw"
@@ -17,3 +18,25 @@ def load_dataset(scenario: str) -> pd.DataFrame:
     df.columns = COLUMNS
     
     return df
+
+def split_development_data(data, feature_cols, *, test_size, random_state):
+    layout_groups = data.groupby(
+        ["scenario", *feature_cols], dropna=False, sort=False
+    ).ngroup()
+
+    group_table = (
+        data[["scenario"]]
+        .assign(layout_group=layout_groups)
+        .drop_duplicates("layout_group")
+    )
+
+    fit_groups, test_groups = train_test_split(
+        group_table["layout_group"],
+        stratify=group_table["scenario"],
+        test_size=test_size,
+        random_state=random_state,
+    )
+
+    fit_data = data.loc[layout_groups.isin(fit_groups)].reset_index(drop=True)
+    interpolation = data.loc[layout_groups.isin(test_groups)].reset_index(drop=True)
+    return fit_data, interpolation
